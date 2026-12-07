@@ -1,0 +1,84 @@
+[general]
+name=QCT Vector Tools
+qgisMinimumVersion=3.16
+qgisMaximumVersion=4.99.0
+description=Combine or clip multiple vector layers into a single GeoPackage or Shapefile layer, with crop/hide zones drawn on the map. Part of the QCivilTools suite.
+version=1.3.0
+author=Dat Vu
+email=datmast@gmail.com
+homepage=https://github.com/QCivilTools/QCivilTools-VectorTools
+tracker=https://github.com/QCivilTools/QCivilTools-VectorTools/issues
+repository=https://github.com/QCivilTools/QCivilTools-VectorTools
+
+about=Registers under QCivilTools > Vector Tools. A single, tab-free
+    window for two common vector operations, chosen automatically from
+    the number of input layers: with two or more input layers, combine
+    them in a user-controlled stacking order — either merge into one
+    output layer, reconciling differing attribute schemas (union of
+    fields, NULL-filled) and, where geometry types differ, either
+    erroring out or writing one output layer per geometry type
+    (user's choice); or write one output layer per input layer, each
+    kept unchanged (own field schema, no merging) apart from
+    reprojection and zone clipping. With a single input layer, clip
+    it against one or more crop zones (keep) and hide zones
+    (exclude). Crop and hide zones are available in both modes — a
+    Combine can be clipped to an area the same way a single-layer
+    Clip can, applied to every output; zones are optional for Combine
+    and required for Clip. Each zone is drawn live on the map as a
+    box or polygon, taken from an existing polygon layer, or both,
+    shown as red rubber-band overlays (solid for crop, dashed for
+    hide) while editing. Crop zones are unioned to form the keep
+    area; hide zones are unioned and subtracted from it. Output goes
+    to either a GeoPackage layer or an Esri Shapefile (one .shp file
+    per output layer), with an option to add the result to the map
+    on completion. A progress bar and status log report per-feature
+    and per-layer outcomes for long-running combine/clip operations.
+
+changelog=1.3.0 - Approved. Rolls up 1.2.1-1.2.3: Combine mode can
+    now write one output layer per input layer instead of merging;
+    added QGIS 4.x/Qt6 support (qgisMaximumVersion=4.99.0,
+    version-safe QgsField construction, enum-class-safe geometry
+    grouping) and adopted the current QCT naming convention (stable
+    qct_vectortools folder, QCT-<Tool-Name>-<version> ZIP name); fixed
+    the window opening too small/cramped and in an unreliable screen
+    position; the output file is no longer required — leaving it
+    blank now writes to a temporary file instead of blocking.
+    1.2.3 - The output file is no longer required: leaving it
+    blank now writes to a temporary file (tempfile.mkstemp, a unique
+    path, never the old file left behind) instead of blocking with a
+    warning; the output layer name falls back to "combined"/"clipped"
+    the same way. The output path field shows a placeholder saying so.
+    1.2.2 - Fixed the window being too small/cramped to work in
+    comfortably and opening in an unreliable screen position: it now
+    opens centred over the QGIS main window, defaults to a larger
+    size with a sane minimum, and the left-hand controls scroll
+    instead of being squeezed when the window is small; the help
+    panel can no longer be dragged to zero width by accident.
+    1.2.1 - QGIS 4.x / Qt6 support: version-safe QgsField
+    construction for combined attribute schemas (QMetaType.Type on
+    QGIS 3.38+/4.x, QVariant.Type on 3.36 and earlier), and
+    geometry-family grouping normalised to plain ints so it survives
+    the 3.36+ QgsWkbTypes.GeometryType -> Qgis.GeometryType split.
+    qgisMaximumVersion raised to 4.99.0. Adopted the current QCT
+    naming convention (stable qct_vectortools plugin folder; ZIP
+    named QCT-VectorTools-<version>.zip).
+    1.2.0 - Added a "write one output layer per input layer"
+    option to Combine mode, alongside the existing merge — each
+    input layer is kept separate (own field schema untouched) but
+    still reprojected and zone-clipped like the merged output.
+    1.1.0 - Crop/hide zones are now available in Combine mode
+    as well as Clip (optional for Combine, still required for Clip),
+    applied to the merged output. Added Esri Shapefile as an output
+    format alongside GeoPackage.
+    1.0.0 - Initial release. Combine (2+ layers, ordered merge,
+    schema reconciliation) and clip (1 layer, crop/hide zones drawn on
+    map or from a layer) into a GeoPackage, with live red rubber-band
+    zone overlays and a progress/status log.
+
+tags=vector,combine,merge,clip,crop,geopackage,gpkg,civil,gis,qciviltools
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=no
